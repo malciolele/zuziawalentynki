@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<title>Zaproszenie Walentynkowe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card {
+    z-index: 10;
+    background: white;
+    padding: 40px 30px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    max-width: 420px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  h1 {
+    margin-top: 0;
+    font-size: 2rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+
+  button {
+    position: relative;
+    z-index: 20;
+    touch-action: manipulation;
+    touch-action: manipulation;
+    margin-top: 20px;
+    padding: 12px 26px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 999px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  }
+
+  .answer {
+    margin-top: 20px;
+    font-weight: bold;
+    display: none;
+  }
+
+  .heart {
+    pointer-events: none;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff4d6d;
+    transform: rotate(45deg);
+    animation: float 6s infinite ease-in;
+    opacity: 0.7;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff4d6d;
+    border-radius: 50%;
+  }
+
+  .heart::before { left: -10px; }
+  .heart::after { top: -10px; }
+
+  @keyframes float {
+    0% { transform: translateY(0) rotate(45deg); }
+    100% { transform: translateY(-600px) rotate(45deg); }
+  }
+@media (max-width: 500px) {
+  .card { padding: 30px 20px; border-radius: 18px; }
+  h1 { font-size: 1.6rem; }
+  p { font-size: 1rem; }
+  button { width: 100%; margin-left: 0 !important; }
+}
+</style>
+</head>
+<body>
+
+<audio id="yesSound" src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3"></audio>
+
+<div class="card">
+  <h1>Hej Zuzia ❤️</h1>
+  <p>
+    Mam do Ciebie bardzo ważne pytanie…<br/><br/>
+    Czy zostaniesz moją Walentynką?
+  </p>
+
+  <button onclick="sayYes()">TAK 💕</button>
+  <br/>
+  <button id="noBtn" style="background:#ccc;color:#333;margin-left:10px;">NIE 🙈</button> 💕</button>
+
+  <div class="answer" id="answer">
+    Wiedziałem! 🥰<br/>
+    14 lutego – widzimy się 💌
+  </div>
+</div>
+
+<script>
+function sayYes() {
+  const texts = [
+    "no to teraz mogę sobie usiąść zboczku szczęśliwy❤️",
+    "No to oficjalnie: mam najcudowniejszą Walentynkę 🌹",
+    "To będzie piękny wieczór… z Tobą 🥰"
+  ];
+
+  const random = texts[Math.floor(Math.random() * texts.length)];
+  const answer = document.getElementById('answer');
+  answer.innerHTML = random;
+  answer.style.display = 'block';
+
+  // dźwięk
+  document.getElementById('yesSound').play();
+
+  // konfetti
+  for (let i = 0; i < 40; i++) {
+    const c = document.createElement('div');
+    c.style.position = 'fixed';
+    c.style.top = '-10px';
+    c.style.left = Math.random() * 100 + '%';
+    c.style.width = '8px';
+    c.style.height = '8px';
+    c.style.background = `hsl(${Math.random()*360},80%,60%)`;
+    c.style.borderRadius = '50%';
+    c.style.zIndex = 999;
+    c.style.transition = 'transform 2s linear, opacity 2s';
+    document.body.appendChild(c);
+
+    setTimeout(() => {
+      c.style.transform = `translateY(${window.innerHeight + 100}px)`;
+      c.style.opacity = 0;
+    }, 50);
+
+    setTimeout(() => c.remove(), 2200);
+  }
+}
+
+// uciekające NIE
+const noBtn = document.getElementById('noBtn');
+const moveNo = () => {
+  const card = document.querySelector('.card');
+  const rect = card.getBoundingClientRect();
+
+  const x = Math.random() * (rect.width - 80);
+  const y = Math.random() * (rect.height - 40);
+
+  noBtn.style.position = 'absolute';
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+};
+
+noBtn.addEventListener('mouseenter', moveNo); // komputer
+noBtn.addEventListener('touchstart', moveNo); // telefon
+  const rect = card.getBoundingClientRect();
+
+  const x = Math.random() * (rect.width - 80);
+  const y = Math.random() * (rect.height - 40);
+
+  noBtn.style.position = 'absolute';
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+});
+
+// losowe serduszka
+for (let i = 0; i < 12; i++) {
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.style.left = Math.random() * 100 + '%';
+  h.style.bottom = '-30px';
+  h.style.animationDelay = Math.random() * 5 + 's';
+  h.style.transform = 'scale(' + (Math.random() + 0.5) + ') rotate(45deg)';
+  document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
